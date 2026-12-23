@@ -13,6 +13,8 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 # implementation available for standalone/legacy builds, but avoid pulling in
 # Apache Arrow unless it is explicitly requested.
 option(ENABLE_DATALAYERS "Build the Datalayers northbound plugin" OFF)
+option(ENABLE_DEVICE_DISCOVERY "Build isolated Linux device discovery and REST endpoints" OFF)
+option(ENABLE_DISCOVERY_REPLAY "Build the offline Modbus TCP discovery reader" OFF)
 
 if(NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE "Debug")
@@ -250,6 +252,10 @@ else()
 	set(CMAKE_INSTALL_INCLUDEDIR include)
 	set(CMAKE_INSTALL_LIBDIR lib)
 	set(CMAKE_INSTALL_SYSCONFDIR etc)
+endif()
+
+if(ENABLE_DISCOVERY_REPLAY OR ENABLE_DEVICE_DISCOVERY)
+  add_subdirectory(src/discovery)
 endif()
 
 # Should work, but CMake incorrectly prepends /usr to etc...

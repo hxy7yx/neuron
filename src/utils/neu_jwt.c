@@ -321,6 +321,14 @@ int neu_jwt_new(char **token, const char *user)
         }
     }
 
+#ifdef NEU_ENABLE_DEVICE_DISCOVERY
+    // Legacy admin tokens omit "user". Discovery requires explicit authority.
+    // An absent grant only disables discovery for this login.
+    if (strcmp(user, "admin") == 0) {
+        (void) jwt_add_grant(jwt, "discovery", "admin");
+    }
+#endif
+
     ret = jwt_set_alg(jwt, opt_alg, (const unsigned char *) neuron_private_key,
                       strlen(neuron_private_key));
     if (ret != 0) {
@@ -408,6 +416,38 @@ static void *neu_jwt_decode(char *token)
     jwt_free(jwt_test);
     return jwt;
 }
+
+#ifdef NEU_ENABLE_DEVICE_DISCOVERY
+bool neu_jwt_discovery_admin(const char *bearer)
+{
+    jwt_t *      jwt   = NULL;
+    jwt_valid_t *valid = NULL;
+    time_t       now   = time(NULL);
+    if (disable_jwt || !neuron_public_key[0] || !bearer ||
+        strncmp(bearer, "Bearer ", 7) || strlen(bearer) > 4096) {
+        return false;
+    }
+    bool ok = jwt_decode(&jwt, bearer + 7,
+                         (const unsigned char *) neuron_public_key,
+                         strlen(neuron_public_key)) == 0 &&
+        jwt_get_alg(jwt) == JWT_ALG_RS256 &&
+        jwt_get_grant_int(jwt, "exp") > now &&
+        jwt_get_grant_int(jwt, "iat") > 0 &&
+        jwt_get_grant_int(jwt, "iat") <= now &&
+        !jwt_get_grant(jwt, "user") &&
+        !jwt_valid_new(&valid, JWT_ALG_RS256) && valid &&
+        !jwt_valid_set_now(valid, now) && !jwt_valid_set_headers(valid, 1) &&
+        !jwt_valid_add_grant(valid, "iss", "neuron") &&
+        !jwt_valid_add_grant(valid, "aud", "neuron") &&
+        !jwt_valid_add_grant(valid, "discovery", "admin") &&
+        !jwt_validate(jwt, valid);
+    if (valid)
+        jwt_valid_free(valid);
+    if (jwt)
+        jwt_free(jwt);
+    return ok;
+}
+#endif
 
 int neu_jwt_validate(char *b_token)
 {

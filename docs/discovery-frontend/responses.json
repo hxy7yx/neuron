@@ -1,0 +1,1517 @@
+{
+  "capabilities": {
+    "interface": "lo",
+    "max_seconds": 604800,
+    "max_import_bytes": 1048576,
+    "max_file_bytes": 209715200,
+    "max_chunk_bytes": 524288,
+    "upload_idle_ms": 60000,
+    "upload_lifetime_ms": 1800000,
+    "max_jobs": 1,
+    "snapshot_interval_ms": 500,
+    "snapshot_max_interval_ms": 2000,
+    "active_probe": false,
+    "protocol": "modbus-tcp",
+    "protocols": [
+      "modbus-tcp"
+    ],
+    "default_seconds": 28800,
+    "delta_history": 8,
+    "max_delta_bytes": 65536,
+    "max_registers": 2000,
+    "max_register_page": 128,
+    "max_history_samples": 6000,
+    "max_match_readings": 50,
+    "max_match_candidates": 50,
+    "max_match_window_ms": 60000,
+    "max_match_scales": 4,
+    "long_job_stall_ms": 5000,
+    "long_job_cpu_percent": 5
+  },
+  "empty": {
+    "sessions": []
+  },
+  "file": {
+    "start": {
+      "session": 1
+    },
+    "row": {
+      "session": 1,
+      "source": "file",
+      "state": "completed",
+      "reason": null,
+      "has_result": true,
+      "revision": 1,
+      "final": true,
+      "published_at": 1797307485656,
+      "register_count": 3,
+      "register_dropped_samples": 0,
+      "history_samples": 3,
+      "history_evicted": 0,
+      "worker_usage": {
+        "cpu_us": 1347,
+        "peak_rss_kib": 9116
+      },
+      "total_bytes": 772,
+      "received_bytes": 772,
+      "processed_bytes": 772
+    },
+    "devices": {
+      "version": 1,
+      "devices": [
+        {
+          "ip": "127.0.0.1",
+          "port": 17502,
+          "port_state": "open",
+          "protocol": "modbus-tcp",
+          "units": [
+            1
+          ],
+          "matched_reads": 1,
+          "exceptions": 0
+        }
+      ],
+      "diagnostics": {
+        "unanswered_reads": 0,
+        "ambiguous_transactions": 0,
+        "invalid_responses": 0,
+        "exception_responses": 0,
+        "untracked_payload_segments": 0,
+        "incomplete_streams": 0,
+        "frames": 6
+      },
+      "vlan_ids": [],
+      "hosts": [
+        {
+          "ip": "127.0.0.1",
+          "first_seen": 1797213794037,
+          "last_seen": 1797213794037,
+          "matched_reads": 1,
+          "exceptions": 0,
+          "services": [
+            {
+              "port": 17502,
+              "transport": "tcp",
+              "protocol": "modbus-tcp",
+              "first_seen": 1797213794037,
+              "last_seen": 1797213794037,
+              "matched_reads": 1,
+              "exceptions": 0,
+              "units": [
+                {
+                  "unit": 1,
+                  "first_seen": 1797213794037,
+                  "last_seen": 1797213794037,
+                  "matched_reads": 1,
+                  "exceptions": 0,
+                  "clients": [
+                    {
+                      "ip": "127.0.0.1",
+                      "first_seen": 1797213794037,
+                      "last_seen": 1797213794037,
+                      "matched_reads": 1,
+                      "exceptions": 0,
+                      "connections": [
+                        {
+                          "connection": 1,
+                          "first_seen": 1797213794037,
+                          "last_seen": 1797213794037,
+                          "matched_reads": 1,
+                          "exceptions": 0,
+                          "blocks": [
+                            {
+                              "function": 3,
+                              "area": "holding",
+                              "start": 100,
+                              "count": 3,
+                              "first_seen": 1797213794037,
+                              "last_seen": 1797213794037,
+                              "matched_reads": 1,
+                              "exceptions": 0,
+                              "timing_samples": 1,
+                              "poll_interval_ms": null,
+                              "response_time_ms": 0,
+                              "exception_codes": {}
+                            }
+                          ],
+                          "port": 42424,
+                          "protocol": "modbus-tcp"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "source": "file"
+    },
+    "firstPage": {
+      "now": 1797307485675,
+      "session": 1,
+      "source": "file",
+      "state": "completed",
+      "revision": 1,
+      "final": true,
+      "published_at": 1797307485656,
+      "partial": false,
+      "dropped_samples": 0,
+      "device": "127.0.0.1",
+      "port": 17502,
+      "unit": 1,
+      "area": "holding",
+      "changed_only": false,
+      "total": 3,
+      "next": 102,
+      "registers": [
+        {
+          "address": 100,
+          "raw": "027E",
+          "raw_at": 1797213794037,
+          "first_seen": 1797213794037,
+          "last_change": null,
+          "samples": 1,
+          "steps": 0,
+          "changes": 0,
+          "min": 638,
+          "max": 638,
+          "evidence": {
+            "response_id": 1,
+            "connection": 1,
+            "client": "127.0.0.1",
+            "client_port": 42424,
+            "transaction": 0,
+            "function": 3,
+            "start": 100,
+            "count": 3,
+            "request_at": 1797213794037
+          }
+        },
+        {
+          "address": 101,
+          "raw": "41BC",
+          "raw_at": 1797213794037,
+          "first_seen": 1797213794037,
+          "last_change": null,
+          "samples": 1,
+          "steps": 0,
+          "changes": 0,
+          "min": 16828,
+          "max": 16828,
+          "evidence": {
+            "response_id": 1,
+            "connection": 1,
+            "client": "127.0.0.1",
+            "client_port": 42424,
+            "transaction": 0,
+            "function": 3,
+            "start": 100,
+            "count": 3,
+            "request_at": 1797213794037
+          }
+        }
+      ]
+    },
+    "lastPage": {
+      "now": 1797307485677,
+      "session": 1,
+      "source": "file",
+      "state": "completed",
+      "revision": 1,
+      "final": true,
+      "published_at": 1797307485656,
+      "partial": false,
+      "dropped_samples": 0,
+      "device": "127.0.0.1",
+      "port": 17502,
+      "unit": 1,
+      "area": "holding",
+      "changed_only": false,
+      "total": 3,
+      "next": null,
+      "registers": [
+        {
+          "address": 102,
+          "raw": "CCCD",
+          "raw_at": 1797213794037,
+          "first_seen": 1797213794037,
+          "last_change": null,
+          "samples": 1,
+          "steps": 0,
+          "changes": 0,
+          "min": 52429,
+          "max": 52429,
+          "evidence": {
+            "response_id": 1,
+            "connection": 1,
+            "client": "127.0.0.1",
+            "client_port": 42424,
+            "transaction": 0,
+            "function": 3,
+            "start": 100,
+            "count": 3,
+            "request_at": 1797213794037
+          }
+        }
+      ]
+    },
+    "snapshot": {
+      "now": 1797307485679,
+      "session": 1,
+      "source": "file",
+      "state": "completed",
+      "revision": 1,
+      "final": true,
+      "published_at": 1797307485656,
+      "device": "127.0.0.1",
+      "port": 17502,
+      "unit": 1,
+      "area": "holding",
+      "partial": false,
+      "dropped_samples": 0,
+      "history_samples": 3,
+      "history_evicted": 0,
+      "evicted_through": null,
+      "history_truncated": false,
+      "in_gap": false,
+      "clock_source": "capture",
+      "values": [
+        {
+          "address": 100,
+          "raw": "027E",
+          "observed_at": 1797213794037,
+          "changed_at": null,
+          "observed": true,
+          "in_gap": false,
+          "response_id": 1
+        },
+        {
+          "address": 101,
+          "raw": "41BC",
+          "observed_at": 1797213794037,
+          "changed_at": null,
+          "observed": true,
+          "in_gap": false,
+          "response_id": 1
+        },
+        {
+          "address": 102,
+          "raw": "CCCD",
+          "observed_at": 1797213794037,
+          "changed_at": null,
+          "observed": true,
+          "in_gap": false,
+          "response_id": 1
+        }
+      ],
+      "at": 1797213794037,
+      "total": 3,
+      "next": null
+    },
+    "match": {
+      "now": 1797307485681,
+      "session": 1,
+      "source": "file",
+      "state": "completed",
+      "revision": 1,
+      "final": true,
+      "published_at": 1797307485656,
+      "device": "127.0.0.1",
+      "port": 17502,
+      "unit": 1,
+      "area": "holding",
+      "partial": false,
+      "dropped_samples": 0,
+      "history_samples": 3,
+      "history_evicted": 0,
+      "evicted_through": null,
+      "history_truncated": false,
+      "in_gap": false,
+      "clock_source": "capture",
+      "results": [
+        {
+          "id": "r1",
+          "truncated": false,
+          "history_truncated": false,
+          "in_gap": false,
+          "candidates": [
+            {
+              "area": "holding",
+              "address": 100,
+              "type": "INT16",
+              "also": [
+                "UINT16"
+              ],
+              "order": "AB",
+              "scale": 0.01,
+              "value": 6.38,
+              "at": 1797213794037,
+              "error": 0.0,
+              "response_id": 1
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "truncated": false,
+          "history_truncated": false,
+          "in_gap": false,
+          "candidates": [
+            {
+              "area": "holding",
+              "address": 101,
+              "type": "FLOAT",
+              "also": [],
+              "order": "ABCD",
+              "scale": 1.0,
+              "value": 23.6000003814697,
+              "at": 1797213794037,
+              "error": 3.81469725141415e-07,
+              "response_id": 1
+            },
+            {
+              "area": "holding",
+              "address": 100,
+              "type": "FLOAT",
+              "also": [],
+              "order": "CDAB",
+              "scale": 1.0,
+              "value": 23.5012168884277,
+              "at": 1797213794037,
+              "error": 0.098783111572267,
+              "response_id": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "reuse": {
+    "start": {
+      "session": 2,
+      "next_seq": 0,
+      "received_bytes": 0,
+      "max_chunk_bytes": 524288
+    },
+    "uploading": {
+      "session": 2,
+      "source": "file",
+      "state": "uploading",
+      "reason": null,
+      "has_result": false,
+      "revision": 0,
+      "final": false,
+      "published_at": 0,
+      "total_bytes": 772,
+      "received_bytes": 0,
+      "processed_bytes": 0,
+      "next_seq": 0,
+      "filename": "baseline.pcapng",
+      "network": ""
+    },
+    "unexpectedSeq": {
+      "error": "unexpected_seq",
+      "next_seq": 0
+    },
+    "chunk": {
+      "session": 2,
+      "next_seq": 1,
+      "received_bytes": 772,
+      "max_chunk_bytes": 524288
+    },
+    "finish": {
+      "session": 1,
+      "reused": true
+    },
+    "row": {
+      "session": 2,
+      "source": "file",
+      "state": "reused",
+      "reason": null,
+      "has_result": false,
+      "revision": 0,
+      "final": false,
+      "published_at": 0,
+      "total_bytes": 772,
+      "received_bytes": 772,
+      "processed_bytes": 0,
+      "next_seq": 1,
+      "filename": "baseline.pcapng",
+      "network": "",
+      "result_session": 1
+    }
+  },
+  "unconfirmed": {
+    "start": {
+      "session": 3
+    },
+    "row": {
+      "session": 3,
+      "source": "file",
+      "state": "completed",
+      "reason": null,
+      "has_result": true,
+      "revision": 1,
+      "final": true,
+      "published_at": 1797307485718,
+      "register_count": 0,
+      "register_dropped_samples": 0,
+      "history_samples": 0,
+      "history_evicted": 0,
+      "worker_usage": {
+        "cpu_us": 1324,
+        "peak_rss_kib": 9712
+      },
+      "total_bytes": 656,
+      "received_bytes": 656,
+      "processed_bytes": 656
+    },
+    "devices": {
+      "version": 1,
+      "devices": [
+        {
+          "ip": "127.0.0.1",
+          "port": 17502,
+          "port_state": "open",
+          "protocol": null,
+          "units": [],
+          "matched_reads": 0,
+          "exceptions": 0
+        }
+      ],
+      "diagnostics": {
+        "unanswered_reads": 1,
+        "ambiguous_transactions": 0,
+        "invalid_responses": 0,
+        "exception_responses": 0,
+        "untracked_payload_segments": 0,
+        "incomplete_streams": 0,
+        "frames": 5
+      },
+      "vlan_ids": [],
+      "hosts": [
+        {
+          "ip": "127.0.0.1",
+          "first_seen": 1797213794037,
+          "last_seen": 1797213794037,
+          "matched_reads": 0,
+          "exceptions": 0,
+          "services": [
+            {
+              "port": 17502,
+              "transport": "tcp",
+              "protocol": null,
+              "first_seen": 1797213794037,
+              "last_seen": 1797213794037,
+              "matched_reads": 0,
+              "exceptions": 0,
+              "units": []
+            }
+          ]
+        }
+      ],
+      "source": "file"
+    },
+    "registers": {
+      "now": 1797307485737,
+      "session": 3,
+      "source": "file",
+      "state": "completed",
+      "revision": 1,
+      "final": true,
+      "published_at": 1797307485718,
+      "partial": false,
+      "dropped_samples": 0,
+      "device": "127.0.0.1",
+      "port": 17502,
+      "unit": 1,
+      "area": "holding",
+      "changed_only": false,
+      "total": 0,
+      "next": null,
+      "registers": []
+    }
+  },
+  "partial": {
+    "start": {
+      "session": 4
+    },
+    "row": {
+      "session": 4,
+      "source": "file",
+      "state": "partial",
+      "reason": null,
+      "has_result": true,
+      "revision": 1,
+      "final": true,
+      "published_at": 1797307485766,
+      "register_count": 3,
+      "register_dropped_samples": 0,
+      "history_samples": 3,
+      "history_evicted": 0,
+      "worker_usage": {
+        "cpu_us": 2028,
+        "peak_rss_kib": 9720
+      },
+      "total_bytes": 212,
+      "received_bytes": 212,
+      "processed_bytes": 212
+    },
+    "devices": {
+      "version": 1,
+      "devices": [
+        {
+          "ip": "127.0.0.1",
+          "port": 17502,
+          "port_state": "open",
+          "protocol": "modbus-tcp",
+          "units": [
+            1
+          ],
+          "matched_reads": 1,
+          "exceptions": 0
+        }
+      ],
+      "diagnostics": {
+        "unanswered_reads": 0,
+        "ambiguous_transactions": 0,
+        "invalid_responses": 0,
+        "exception_responses": 0,
+        "untracked_payload_segments": 0,
+        "incomplete_streams": 0,
+        "malformed_frames": 1,
+        "frames": 3
+      },
+      "partial": true,
+      "vlan_ids": [],
+      "hosts": [
+        {
+          "ip": "127.0.0.1",
+          "first_seen": 1700000000000,
+          "last_seen": 1700000000001,
+          "matched_reads": 1,
+          "exceptions": 0,
+          "services": [
+            {
+              "port": 17502,
+              "transport": "tcp",
+              "protocol": "modbus-tcp",
+              "first_seen": 1700000000000,
+              "last_seen": 1700000000001,
+              "matched_reads": 1,
+              "exceptions": 0,
+              "units": [
+                {
+                  "unit": 1,
+                  "first_seen": 1700000000000,
+                  "last_seen": 1700000000001,
+                  "matched_reads": 1,
+                  "exceptions": 0,
+                  "clients": [
+                    {
+                      "ip": "127.0.0.1",
+                      "first_seen": 1700000000000,
+                      "last_seen": 1700000000001,
+                      "matched_reads": 1,
+                      "exceptions": 0,
+                      "connections": [
+                        {
+                          "connection": 1,
+                          "first_seen": 1700000000000,
+                          "last_seen": 1700000000001,
+                          "matched_reads": 1,
+                          "exceptions": 0,
+                          "blocks": [
+                            {
+                              "function": 3,
+                              "area": "holding",
+                              "start": 100,
+                              "count": 3,
+                              "first_seen": 1700000000000,
+                              "last_seen": 1700000000001,
+                              "matched_reads": 1,
+                              "exceptions": 0,
+                              "timing_samples": 1,
+                              "poll_interval_ms": null,
+                              "response_time_ms": 1,
+                              "exception_codes": {}
+                            }
+                          ],
+                          "port": 42424,
+                          "protocol": "modbus-tcp"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "source": "file"
+    },
+    "registers": {
+      "now": 1797307485786,
+      "session": 4,
+      "source": "file",
+      "state": "partial",
+      "revision": 1,
+      "final": true,
+      "published_at": 1797307485766,
+      "partial": true,
+      "dropped_samples": 0,
+      "device": "127.0.0.1",
+      "port": 17502,
+      "unit": 1,
+      "area": "holding",
+      "changed_only": false,
+      "total": 3,
+      "next": null,
+      "registers": [
+        {
+          "address": 100,
+          "raw": "027E",
+          "raw_at": 1700000000001,
+          "first_seen": 1700000000001,
+          "last_change": null,
+          "samples": 1,
+          "steps": 0,
+          "changes": 0,
+          "min": 638,
+          "max": 638,
+          "evidence": {
+            "response_id": 1,
+            "connection": 1,
+            "client": "127.0.0.1",
+            "client_port": 42424,
+            "transaction": 0,
+            "function": 3,
+            "start": 100,
+            "count": 3,
+            "request_at": 1700000000000
+          }
+        },
+        {
+          "address": 101,
+          "raw": "41BC",
+          "raw_at": 1700000000001,
+          "first_seen": 1700000000001,
+          "last_change": null,
+          "samples": 1,
+          "steps": 0,
+          "changes": 0,
+          "min": 16828,
+          "max": 16828,
+          "evidence": {
+            "response_id": 1,
+            "connection": 1,
+            "client": "127.0.0.1",
+            "client_port": 42424,
+            "transaction": 0,
+            "function": 3,
+            "start": 100,
+            "count": 3,
+            "request_at": 1700000000000
+          }
+        },
+        {
+          "address": 102,
+          "raw": "CCCD",
+          "raw_at": 1700000000001,
+          "first_seen": 1700000000001,
+          "last_change": null,
+          "samples": 1,
+          "steps": 0,
+          "changes": 0,
+          "min": 52429,
+          "max": 52429,
+          "evidence": {
+            "response_id": 1,
+            "connection": 1,
+            "client": "127.0.0.1",
+            "client_port": 42424,
+            "transaction": 0,
+            "function": 3,
+            "start": 100,
+            "count": 3,
+            "request_at": 1700000000000
+          }
+        }
+      ]
+    }
+  },
+  "invalid": {
+    "start": {
+      "session": 5
+    },
+    "row": {
+      "session": 5,
+      "source": "file",
+      "state": "failed",
+      "reason": "unsupported_capture",
+      "has_result": false,
+      "revision": 0,
+      "final": false,
+      "published_at": 0,
+      "worker_usage": {
+        "cpu_us": 1515,
+        "peak_rss_kib": 9784
+      },
+      "total_bytes": 8,
+      "received_bytes": 8,
+      "processed_bytes": 4
+    }
+  },
+  "live": {
+    "start": {
+      "session": 6
+    },
+    "beforeFirst": {
+      "sessions": [
+        {
+          "session": 6,
+          "source": "live",
+          "state": "running",
+          "reason": null,
+          "has_result": false,
+          "revision": 0,
+          "final": false,
+          "published_at": 0,
+          "duration": 30,
+          "elapsed_ms": 2
+        },
+        {
+          "session": 5,
+          "source": "file",
+          "state": "failed",
+          "reason": "unsupported_capture",
+          "has_result": false,
+          "revision": 0,
+          "final": false,
+          "published_at": 0,
+          "worker_usage": {
+            "cpu_us": 1515,
+            "peak_rss_kib": 9784
+          },
+          "total_bytes": 8,
+          "received_bytes": 8,
+          "processed_bytes": 4
+        },
+        {
+          "session": 4,
+          "source": "file",
+          "state": "partial",
+          "reason": null,
+          "has_result": true,
+          "revision": 1,
+          "final": true,
+          "published_at": 1797307485766,
+          "register_count": 3,
+          "register_dropped_samples": 0,
+          "history_samples": 3,
+          "history_evicted": 0,
+          "worker_usage": {
+            "cpu_us": 2028,
+            "peak_rss_kib": 9720
+          },
+          "total_bytes": 212,
+          "received_bytes": 212,
+          "processed_bytes": 212
+        },
+        {
+          "session": 3,
+          "source": "file",
+          "state": "completed",
+          "reason": null,
+          "has_result": true,
+          "revision": 1,
+          "final": true,
+          "published_at": 1797307485718,
+          "register_count": 0,
+          "register_dropped_samples": 0,
+          "history_samples": 0,
+          "history_evicted": 0,
+          "worker_usage": {
+            "cpu_us": 1324,
+            "peak_rss_kib": 9712
+          },
+          "total_bytes": 656,
+          "received_bytes": 656,
+          "processed_bytes": 656
+        }
+      ]
+    },
+    "busy": {
+      "error": "discovery_busy"
+    },
+    "noResult": {
+      "error": "no_result"
+    },
+    "row": {
+      "session": 6,
+      "source": "live",
+      "state": "running",
+      "reason": null,
+      "has_result": true,
+      "revision": 1,
+      "final": false,
+      "published_at": 1797307487666,
+      "duration": 30,
+      "elapsed_ms": 600,
+      "register_count": 1,
+      "register_dropped_samples": 0,
+      "history_samples": 5,
+      "history_evicted": 0
+    },
+    "reset": {
+      "session": 6,
+      "state": "running",
+      "revision": 1,
+      "final": false,
+      "published_at": 1797307487666,
+      "mode": "reset",
+      "version": 1,
+      "devices": [
+        {
+          "ip": "127.0.0.1",
+          "port": 17502,
+          "port_state": "open",
+          "protocol": "modbus-tcp",
+          "units": [
+            1
+          ],
+          "matched_reads": 5,
+          "exceptions": 0
+        }
+      ],
+      "diagnostics": {
+        "unanswered_reads": 0,
+        "ambiguous_transactions": 0,
+        "invalid_responses": 0,
+        "exception_responses": 0,
+        "untracked_payload_segments": 24,
+        "incomplete_streams": 0,
+        "frames": 52,
+        "dropped": 0
+      },
+      "vlan_ids": [],
+      "hosts": [
+        {
+          "ip": "127.0.0.1",
+          "first_seen": 1797307487160,
+          "last_seen": 1797307487563,
+          "matched_reads": 5,
+          "exceptions": 0,
+          "services": [
+            {
+              "port": 17502,
+              "transport": "tcp",
+              "protocol": "modbus-tcp",
+              "first_seen": 1797307487160,
+              "last_seen": 1797307487563,
+              "matched_reads": 5,
+              "exceptions": 0,
+              "units": [
+                {
+                  "unit": 1,
+                  "first_seen": 1797307487160,
+                  "last_seen": 1797307487563,
+                  "matched_reads": 5,
+                  "exceptions": 0,
+                  "clients": [
+                    {
+                      "ip": "127.0.0.1",
+                      "first_seen": 1797307487160,
+                      "last_seen": 1797307487563,
+                      "matched_reads": 5,
+                      "exceptions": 0,
+                      "connections": [
+                        {
+                          "connection": 1,
+                          "first_seen": 1797307487160,
+                          "last_seen": 1797307487563,
+                          "matched_reads": 5,
+                          "exceptions": 0,
+                          "blocks": [
+                            {
+                              "function": 3,
+                              "area": "holding",
+                              "start": 100,
+                              "count": 1,
+                              "first_seen": 1797307487160,
+                              "last_seen": 1797307487563,
+                              "matched_reads": 5,
+                              "exceptions": 0,
+                              "timing_samples": 5,
+                              "poll_interval_ms": 101,
+                              "response_time_ms": 0,
+                              "exception_codes": {}
+                            }
+                          ],
+                          "port": 40534,
+                          "protocol": "modbus-tcp"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "source": "live"
+    },
+    "unchanged": {
+      "session": 6,
+      "state": "running",
+      "revision": 1,
+      "final": false,
+      "published_at": 1797307487666,
+      "mode": "unchanged"
+    },
+    "delta": {
+      "session": 6,
+      "state": "running",
+      "revision": 2,
+      "final": false,
+      "published_at": 1797307488177,
+      "mode": "delta",
+      "version": 1,
+      "devices": [
+        {
+          "ip": "127.0.0.1",
+          "port": 17502,
+          "port_state": "open",
+          "protocol": "modbus-tcp",
+          "units": [
+            1
+          ],
+          "matched_reads": 10,
+          "exceptions": 0
+        }
+      ],
+      "diagnostics": {
+        "unanswered_reads": 0,
+        "ambiguous_transactions": 0,
+        "invalid_responses": 0,
+        "exception_responses": 0,
+        "untracked_payload_segments": 52,
+        "incomplete_streams": 0,
+        "frames": 108,
+        "dropped": 0
+      },
+      "vlan_ids": [],
+      "hosts": [
+        {
+          "ip": "127.0.0.1",
+          "first_seen": 1797307487160,
+          "last_seen": 1797307488067,
+          "matched_reads": 10,
+          "exceptions": 0,
+          "services": [
+            {
+              "port": 17502,
+              "transport": "tcp",
+              "protocol": "modbus-tcp",
+              "first_seen": 1797307487160,
+              "last_seen": 1797307488067,
+              "matched_reads": 10,
+              "exceptions": 0,
+              "units": [
+                {
+                  "unit": 1,
+                  "first_seen": 1797307487160,
+                  "last_seen": 1797307488067,
+                  "matched_reads": 10,
+                  "exceptions": 0,
+                  "clients": [
+                    {
+                      "ip": "127.0.0.1",
+                      "first_seen": 1797307487160,
+                      "last_seen": 1797307488067,
+                      "matched_reads": 10,
+                      "exceptions": 0,
+                      "connections": [
+                        {
+                          "connection": 1,
+                          "first_seen": 1797307487160,
+                          "last_seen": 1797307488067,
+                          "matched_reads": 10,
+                          "exceptions": 0,
+                          "blocks": [
+                            {
+                              "function": 3,
+                              "area": "holding",
+                              "start": 100,
+                              "count": 1,
+                              "first_seen": 1797307487160,
+                              "last_seen": 1797307488067,
+                              "matched_reads": 10,
+                              "exceptions": 0,
+                              "timing_samples": 10,
+                              "poll_interval_ms": 101,
+                              "response_time_ms": 0,
+                              "exception_codes": {}
+                            }
+                          ],
+                          "port": 40534,
+                          "protocol": "modbus-tcp"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "source": "live"
+    },
+    "nextFull": {
+      "session": 6,
+      "state": "running",
+      "revision": 2,
+      "final": false,
+      "published_at": 1797307488177,
+      "version": 1,
+      "devices": [
+        {
+          "ip": "127.0.0.1",
+          "port": 17502,
+          "port_state": "open",
+          "protocol": "modbus-tcp",
+          "units": [
+            1
+          ],
+          "matched_reads": 10,
+          "exceptions": 0
+        }
+      ],
+      "diagnostics": {
+        "unanswered_reads": 0,
+        "ambiguous_transactions": 0,
+        "invalid_responses": 0,
+        "exception_responses": 0,
+        "untracked_payload_segments": 52,
+        "incomplete_streams": 0,
+        "frames": 108,
+        "dropped": 0
+      },
+      "vlan_ids": [],
+      "hosts": [
+        {
+          "ip": "127.0.0.1",
+          "first_seen": 1797307487160,
+          "last_seen": 1797307488067,
+          "matched_reads": 10,
+          "exceptions": 0,
+          "services": [
+            {
+              "port": 17502,
+              "transport": "tcp",
+              "protocol": "modbus-tcp",
+              "first_seen": 1797307487160,
+              "last_seen": 1797307488067,
+              "matched_reads": 10,
+              "exceptions": 0,
+              "units": [
+                {
+                  "unit": 1,
+                  "first_seen": 1797307487160,
+                  "last_seen": 1797307488067,
+                  "matched_reads": 10,
+                  "exceptions": 0,
+                  "clients": [
+                    {
+                      "ip": "127.0.0.1",
+                      "first_seen": 1797307487160,
+                      "last_seen": 1797307488067,
+                      "matched_reads": 10,
+                      "exceptions": 0,
+                      "connections": [
+                        {
+                          "connection": 1,
+                          "first_seen": 1797307487160,
+                          "last_seen": 1797307488067,
+                          "matched_reads": 10,
+                          "exceptions": 0,
+                          "blocks": [
+                            {
+                              "function": 3,
+                              "area": "holding",
+                              "start": 100,
+                              "count": 1,
+                              "first_seen": 1797307487160,
+                              "last_seen": 1797307488067,
+                              "matched_reads": 10,
+                              "exceptions": 0,
+                              "timing_samples": 10,
+                              "poll_interval_ms": 101,
+                              "response_time_ms": 0,
+                              "exception_codes": {}
+                            }
+                          ],
+                          "port": 40534,
+                          "protocol": "modbus-tcp"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "source": "live"
+    },
+    "stopping": {
+      "sessions": [
+        {
+          "session": 6,
+          "source": "live",
+          "state": "stopping",
+          "reason": null,
+          "has_result": true,
+          "revision": 2,
+          "final": false,
+          "published_at": 1797307488177,
+          "duration": 30,
+          "elapsed_ms": 1134,
+          "register_count": 1,
+          "register_dropped_samples": 0,
+          "history_samples": 10,
+          "history_evicted": 0
+        }
+      ]
+    },
+    "cancelled": {
+      "session": 6,
+      "source": "live",
+      "state": "cancelled",
+      "reason": null,
+      "has_result": true,
+      "revision": 3,
+      "final": true,
+      "published_at": 1797307488304,
+      "duration": 30,
+      "elapsed_ms": 1229,
+      "register_count": 1,
+      "register_dropped_samples": 0,
+      "history_samples": 11,
+      "history_evicted": 0,
+      "worker_usage": {
+        "cpu_us": 5711,
+        "peak_rss_kib": 9824
+      }
+    },
+    "sealed": {
+      "session": 6,
+      "state": "cancelled",
+      "revision": 3,
+      "final": true,
+      "published_at": 1797307488304,
+      "mode": "reset",
+      "version": 1,
+      "devices": [
+        {
+          "ip": "127.0.0.1",
+          "port": 17502,
+          "port_state": "open",
+          "protocol": "modbus-tcp",
+          "units": [
+            1
+          ],
+          "matched_reads": 11,
+          "exceptions": 0
+        }
+      ],
+      "diagnostics": {
+        "unanswered_reads": 0,
+        "ambiguous_transactions": 0,
+        "invalid_responses": 0,
+        "exception_responses": 0,
+        "untracked_payload_segments": 67,
+        "incomplete_streams": 0,
+        "frames": 131,
+        "dropped": 0
+      },
+      "vlan_ids": [],
+      "hosts": [
+        {
+          "ip": "127.0.0.1",
+          "first_seen": 1797307487160,
+          "last_seen": 1797307488167,
+          "matched_reads": 11,
+          "exceptions": 0,
+          "services": [
+            {
+              "port": 17502,
+              "transport": "tcp",
+              "protocol": "modbus-tcp",
+              "first_seen": 1797307487160,
+              "last_seen": 1797307488167,
+              "matched_reads": 11,
+              "exceptions": 0,
+              "units": [
+                {
+                  "unit": 1,
+                  "first_seen": 1797307487160,
+                  "last_seen": 1797307488167,
+                  "matched_reads": 11,
+                  "exceptions": 0,
+                  "clients": [
+                    {
+                      "ip": "127.0.0.1",
+                      "first_seen": 1797307487160,
+                      "last_seen": 1797307488167,
+                      "matched_reads": 11,
+                      "exceptions": 0,
+                      "connections": [
+                        {
+                          "connection": 1,
+                          "first_seen": 1797307487160,
+                          "last_seen": 1797307488167,
+                          "matched_reads": 11,
+                          "exceptions": 0,
+                          "blocks": [
+                            {
+                              "function": 3,
+                              "area": "holding",
+                              "start": 100,
+                              "count": 1,
+                              "first_seen": 1797307487160,
+                              "last_seen": 1797307488167,
+                              "matched_reads": 11,
+                              "exceptions": 0,
+                              "timing_samples": 11,
+                              "poll_interval_ms": 101,
+                              "response_time_ms": 0,
+                              "exception_codes": {}
+                            }
+                          ],
+                          "port": 40534,
+                          "protocol": "modbus-tcp"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "source": "live"
+    },
+    "registers": {
+      "now": 1797307488343,
+      "session": 6,
+      "source": "live",
+      "state": "cancelled",
+      "revision": 3,
+      "final": true,
+      "published_at": 1797307488304,
+      "partial": false,
+      "dropped_samples": 0,
+      "device": "127.0.0.1",
+      "port": 17502,
+      "unit": 1,
+      "area": "holding",
+      "changed_only": false,
+      "total": 1,
+      "next": null,
+      "registers": [
+        {
+          "address": 100,
+          "raw": "0058",
+          "raw_at": 1797307488167,
+          "first_seen": 1797307487160,
+          "last_change": 1797307487563,
+          "samples": 11,
+          "steps": 10,
+          "changes": 1,
+          "min": 87,
+          "max": 88,
+          "evidence": {
+            "response_id": 11,
+            "connection": 1,
+            "client": "127.0.0.1",
+            "client_port": 40534,
+            "transaction": 22,
+            "function": 3,
+            "start": 100,
+            "count": 1,
+            "request_at": 1797307488167
+          }
+        }
+      ]
+    },
+    "snapshot": {
+      "now": 1797307488345,
+      "session": 6,
+      "source": "live",
+      "state": "cancelled",
+      "revision": 3,
+      "final": true,
+      "published_at": 1797307488304,
+      "device": "127.0.0.1",
+      "port": 17502,
+      "unit": 1,
+      "area": "holding",
+      "partial": false,
+      "dropped_samples": 0,
+      "history_samples": 11,
+      "history_evicted": 0,
+      "evicted_through": null,
+      "history_truncated": false,
+      "in_gap": false,
+      "clock_source": "gateway",
+      "values": [
+        {
+          "address": 100,
+          "raw": "0058",
+          "observed_at": 1797307488167,
+          "changed_at": 1797307487563,
+          "observed": true,
+          "in_gap": false,
+          "response_id": 11
+        }
+      ],
+      "at": 1797307488167,
+      "total": 1,
+      "next": null
+    },
+    "changes": {
+      "now": 1797307488347,
+      "session": 6,
+      "source": "live",
+      "state": "cancelled",
+      "revision": 3,
+      "final": true,
+      "published_at": 1797307488304,
+      "device": "127.0.0.1",
+      "port": 17502,
+      "unit": 1,
+      "area": "holding",
+      "partial": false,
+      "dropped_samples": 0,
+      "history_samples": 11,
+      "history_evicted": 0,
+      "evicted_through": null,
+      "history_truncated": false,
+      "in_gap": false,
+      "clock_source": "gateway",
+      "events": [
+        {
+          "at": 1797307487563,
+          "kind": "value",
+          "area": "holding",
+          "address": 100,
+          "prior_at": 1797307487462,
+          "raw": "0058",
+          "response_id": 5,
+          "prev": "0057"
+        }
+      ],
+      "from": 1797307487160,
+      "to": 1797307488167,
+      "total": 1,
+      "next": null
+    },
+    "revisionChanged": {
+      "error": "revision_changed"
+    }
+  },
+  "recent": {
+    "sessions": [
+      {
+        "session": 6,
+        "source": "live",
+        "state": "cancelled",
+        "reason": null,
+        "has_result": true,
+        "revision": 3,
+        "final": true,
+        "published_at": 1797307488304,
+        "duration": 30,
+        "elapsed_ms": 1229,
+        "register_count": 1,
+        "register_dropped_samples": 0,
+        "history_samples": 11,
+        "history_evicted": 0,
+        "worker_usage": {
+          "cpu_us": 5711,
+          "peak_rss_kib": 9824
+        }
+      },
+      {
+        "session": 5,
+        "source": "file",
+        "state": "failed",
+        "reason": "unsupported_capture",
+        "has_result": false,
+        "revision": 0,
+        "final": false,
+        "published_at": 0,
+        "worker_usage": {
+          "cpu_us": 1515,
+          "peak_rss_kib": 9784
+        },
+        "total_bytes": 8,
+        "received_bytes": 8,
+        "processed_bytes": 4
+      },
+      {
+        "session": 4,
+        "source": "file",
+        "state": "partial",
+        "reason": null,
+        "has_result": true,
+        "revision": 1,
+        "final": true,
+        "published_at": 1797307485766,
+        "register_count": 3,
+        "register_dropped_samples": 0,
+        "history_samples": 3,
+        "history_evicted": 0,
+        "worker_usage": {
+          "cpu_us": 2028,
+          "peak_rss_kib": 9720
+        },
+        "total_bytes": 212,
+        "received_bytes": 212,
+        "processed_bytes": 212
+      },
+      {
+        "session": 3,
+        "source": "file",
+        "state": "completed",
+        "reason": null,
+        "has_result": true,
+        "revision": 1,
+        "final": true,
+        "published_at": 1797307485718,
+        "register_count": 0,
+        "register_dropped_samples": 0,
+        "history_samples": 0,
+        "history_evicted": 0,
+        "worker_usage": {
+          "cpu_us": 1324,
+          "peak_rss_kib": 9712
+        },
+        "total_bytes": 656,
+        "received_bytes": 656,
+        "processed_bytes": 656
+      }
+    ]
+  },
+  "unknown": {
+    "error": "unknown_session"
+  }
+}

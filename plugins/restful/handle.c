@@ -47,6 +47,14 @@
 
 #include "handle.h"
 #include "simulator_handle.h"
+#ifdef NEU_ENABLE_DEVICE_DISCOVERY
+#include "discovery_handle.h"
+#define DISCOVERY_CORS(path, fn, size) { .url = "/api/v2/discovery/" path },
+#define DISCOVERY_POST(path, fn, size)                                         \
+    { .method = NEU_HTTP_METHOD_POST, .url = "/api/v2/discovery/" path,       \
+      .type = NEU_HTTP_HANDLER_FUNCTION, .value.handler = handle_discovery_##fn, \
+      .max_body = size },
+#endif
 
 struct neu_rest_handle_ctx {
     void *plugin;
@@ -55,6 +63,9 @@ struct neu_rest_handle_ctx {
 static struct neu_rest_handle_ctx *rest_ctx = NULL;
 
 static struct neu_http_handler cors_handler[] = {
+#ifdef NEU_ENABLE_DEVICE_DISCOVERY
+    DISCOVERY_ROUTES(DISCOVERY_CORS)
+#endif
     {
         .url = "/api/v2/ping",
     },
@@ -222,6 +233,9 @@ static struct neu_http_handler cors_handler[] = {
 };
 
 static struct neu_http_handler rest_handlers[] = {
+#ifdef NEU_ENABLE_DEVICE_DISCOVERY
+    DISCOVERY_ROUTES(DISCOVERY_POST)
+#endif
     {
         .method     = NEU_HTTP_METHOD_GET,
         .type       = NEU_HTTP_HANDLER_DIRECTORY,

@@ -28,6 +28,9 @@ extern "C" {
 int  neu_jwt_init(const char *dir_path);
 int  neu_jwt_new(char **token, const char *user);
 int  neu_jwt_validate(char *b_token);
+#ifdef NEU_ENABLE_DEVICE_DISCOVERY
+bool neu_jwt_discovery_admin(const char *bearer);
+#endif
 void neu_jwt_destroy();
 void neu_jwt_decode_user_after_valid(char *bearer, char *user);
 

@@ -1,0 +1,22 @@
+{
+  "baseline": {
+    "version": 1,
+    "devices": [{"ip":"127.0.0.1","port":17502,"port_state":"open","protocol":"modbus-tcp"}],
+    "reads": [
+      {"device":"127.0.0.1","port":17502,"client":"127.0.0.1","client_port":42424,"transaction":0,"unit":1,"area":"holding","start":100,"count":3,"request_at":1797213794037,"response_at":1797213794037,"raw":["027E","41BC","CCCD"]}
+    ],
+    "registers": [
+      {"device":"127.0.0.1","port":17502,"unit":1,"area":"holding","offset":100,"raw":"027E","observed_at":1797213794037,"samples":1},
+      {"device":"127.0.0.1","port":17502,"unit":1,"area":"holding","offset":101,"raw":"41BC","observed_at":1797213794037,"samples":1},
+      {"device":"127.0.0.1","port":17502,"unit":1,"area":"holding","offset":102,"raw":"CCCD","observed_at":1797213794037,"samples":1}
+    ],
+    "diagnostics": {"unanswered_reads":0,"ambiguous_transactions":0,"invalid_responses":0,"exception_responses":0,"incomplete_streams":0,"untracked_payload_segments":0}
+  },
+  "missing-response": {
+    "version": 1,
+    "devices": [{"ip":"127.0.0.1","port":17502,"port_state":"open","protocol":null}],
+    "reads": [],
+    "registers": [],
+    "diagnostics": {"unanswered_reads":1,"ambiguous_transactions":0,"invalid_responses":0,"exception_responses":0,"incomplete_streams":0,"untracked_payload_segments":0}
+  }
+}

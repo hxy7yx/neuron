@@ -32,6 +32,9 @@
 #endif
 #include "datatag_handle.h"
 #include "define.h"
+#ifdef NEU_ENABLE_DEVICE_DISCOVERY
+#include "discovery/session.h"
+#endif
 #include "global_config_handle.h"
 #include "group_config_handle.h"
 #include "handle.h"
@@ -127,6 +130,10 @@ static int dashb_plugin_close(neu_plugin_t *plugin)
 {
     int rv = 0;
 
+#ifdef NEU_ENABLE_DEVICE_DISCOVERY
+    // Reject new jobs and reap the capture worker before draining HTTP.
+    discovery_close();
+#endif
     nng_http_server_stop(plugin->server);
     nng_http_server_release(plugin->server);
 
@@ -143,6 +150,10 @@ static int dashb_plugin_init(neu_plugin_t *plugin, bool load)
     (void) plugin;
 
     rv = neu_jwt_init(g_config_dir);
+#ifdef NEU_ENABLE_DEVICE_DISCOVERY
+    if (!rv)
+        discovery_open();
+#endif
 
     nlog_notice("Initialize plugin: %s", neu_plugin_module.module_name);
     return rv;

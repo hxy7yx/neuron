@@ -1,0 +1,266 @@
+{
+  "capabilities": {
+    "interface": "lo",
+    "max_seconds": 604800,
+    "max_import_bytes": 1048576,
+    "max_file_bytes": 209715200,
+    "max_chunk_bytes": 524288,
+    "upload_idle_ms": 60000,
+    "upload_lifetime_ms": 1800000,
+    "max_jobs": 1,
+    "snapshot_interval_ms": 500,
+    "snapshot_max_interval_ms": 2000,
+    "active_probe": false,
+    "protocol": "modbus-tcp",
+    "protocols": [
+      "modbus-tcp"
+    ],
+    "default_seconds": 28800,
+    "delta_history": 8,
+    "max_delta_bytes": 65536,
+    "max_registers": 2000,
+    "max_register_page": 128,
+    "history_persistence": true,
+    "max_archive_samples": 2048000,
+    "checkpoint_interval_ms": 30000,
+    "retention_seconds": 604800,
+    "max_history_samples": 6000,
+    "match_same_point": true,
+    "max_match_readings": 50,
+    "max_match_candidates": 50,
+    "max_match_window_ms": 60000,
+    "max_match_scales": 4,
+    "long_job_stall_ms": 5000,
+    "long_job_cpu_percent": 5
+  },
+  "sessions": [
+    {
+      "session": 2,
+      "source": "live",
+      "state": "interrupted",
+      "reason": "gateway_restart",
+      "has_result": true,
+      "revision": 1,
+      "final": false,
+      "published_at": 1797325454135,
+      "restored": true,
+      "saved_revision": 1,
+      "storage_error": false,
+      "archive_samples": 0,
+      "archive_available": true,
+      "duration": 60,
+      "elapsed_ms": 621,
+      "register_count": 1,
+      "register_dropped_samples": 0,
+      "history_samples": 5,
+      "history_evicted": 0
+    },
+    {
+      "session": 1,
+      "source": "file",
+      "state": "completed",
+      "reason": null,
+      "has_result": true,
+      "revision": 1,
+      "final": true,
+      "published_at": 1797325452222,
+      "restored": true,
+      "saved_revision": 1,
+      "storage_error": false,
+      "archive_samples": 8,
+      "archive_available": true,
+      "register_count": 130,
+      "register_dropped_samples": 0,
+      "history_samples": 6000,
+      "history_evicted": 8,
+      "worker_usage": {
+        "cpu_us": 4722,
+        "peak_rss_kib": 9392
+      },
+      "total_bytes": 20251,
+      "received_bytes": 20251,
+      "processed_bytes": 20251
+    }
+  ],
+  "snapshot_request": {
+    "session": 1,
+    "device": "127.0.0.1",
+    "port": 17502,
+    "unit": 1,
+    "area": "holding",
+    "archive": true,
+    "revision": 1,
+    "at": 1700000000001
+  },
+  "snapshot": {
+    "now": 1797325454276,
+    "session": 1,
+    "source": "file",
+    "state": "completed",
+    "revision": 1,
+    "final": true,
+    "published_at": 1797325452222,
+    "device": "127.0.0.1",
+    "port": 17502,
+    "unit": 1,
+    "area": "holding",
+    "partial": false,
+    "dropped_samples": 0,
+    "history_samples": 6008,
+    "history_evicted": 0,
+    "evicted_through": null,
+    "history_truncated": false,
+    "in_gap": false,
+    "clock_source": "capture",
+    "values": [
+      {
+        "address": 400,
+        "raw": "027E",
+        "observed_at": 1700000000001,
+        "changed_at": null,
+        "observed": true,
+        "in_gap": false,
+        "response_id": 1
+      },
+      {
+        "address": 401,
+        "raw": "41BC",
+        "observed_at": 1700000000001,
+        "changed_at": null,
+        "observed": true,
+        "in_gap": false,
+        "response_id": 1
+      },
+      {
+        "address": 402,
+        "raw": "CCCD",
+        "observed_at": 1700000000001,
+        "changed_at": null,
+        "observed": true,
+        "in_gap": false,
+        "response_id": 1
+      }
+    ],
+    "at": 1700000000001,
+    "total": 3,
+    "next": null,
+    "archive": true
+  },
+  "match_request": {
+    "session": 1,
+    "device": "127.0.0.1",
+    "port": 17502,
+    "unit": 1,
+    "area": "holding",
+    "archive": true,
+    "revision": 1,
+    "window_ms": 0,
+    "tolerance": 0,
+    "same_point": true,
+    "readings": [
+      {
+        "id": "value",
+        "value": "6.38",
+        "at": 1700000000001
+      },
+      {
+        "id": "next",
+        "value": "6.39",
+        "at": 1700000000003
+      }
+    ]
+  },
+  "match": {
+    "now": 1797325454288,
+    "session": 1,
+    "source": "file",
+    "state": "completed",
+    "revision": 1,
+    "final": true,
+    "published_at": 1797325452222,
+    "device": "127.0.0.1",
+    "port": 17502,
+    "unit": 1,
+    "area": "holding",
+    "partial": false,
+    "dropped_samples": 0,
+    "history_samples": 6008,
+    "history_evicted": 0,
+    "evicted_through": null,
+    "history_truncated": false,
+    "in_gap": false,
+    "clock_source": "capture",
+    "results": [
+      {
+        "id": "value",
+        "truncated": false,
+        "history_truncated": false,
+        "in_gap": false,
+        "candidates": [
+          {
+            "area": "holding",
+            "address": 400,
+            "type": "INT16",
+            "also": [
+              "UINT16"
+            ],
+            "order": "AB",
+            "scale": 0.01,
+            "value": 6.38,
+            "at": 1700000000001,
+            "error": 0.0,
+            "response_id": 1
+          }
+        ]
+      },
+      {
+        "id": "next",
+        "truncated": false,
+        "history_truncated": false,
+        "in_gap": false,
+        "candidates": [
+          {
+            "area": "holding",
+            "address": 400,
+            "type": "INT16",
+            "also": [
+              "UINT16"
+            ],
+            "order": "AB",
+            "scale": 0.01,
+            "value": 6.39,
+            "at": 1700000000003,
+            "error": 0.0,
+            "response_id": 3
+          }
+        ]
+      }
+    ],
+    "consensus": {
+      "readings": 2,
+      "truncated": false,
+      "candidates": [
+        {
+          "area": "holding",
+          "address": 400,
+          "type": "INT16",
+          "also": [
+            "UINT16"
+          ],
+          "order": "AB",
+          "scale": 0.01,
+          "matched": 2,
+          "distinct_values": 2,
+          "support_ratio": 1.0,
+          "mean_error": 0.0,
+          "mean_offset_ms": 0.0,
+          "response_ids": [
+            1,
+            3
+          ]
+        }
+      ]
+    },
+    "archive": true
+  }
+}
