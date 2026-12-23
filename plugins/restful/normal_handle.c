@@ -89,17 +89,15 @@ void handle_login(nng_aio *aio)
                 if (ret != 0) {
                     NEU_JSON_RESPONSE_ERROR(NEU_ERR_NEED_TOKEN, {
                         neu_http_response(aio, error_code.error, result_error);
-                        jwt_free_str(token);
                     });
+                } else {
+                    login_resp.token = token;
+                    neu_json_encode_by_fn(&login_resp, neu_json_encode_login_resp,
+                                          &result);
+                    neu_http_ok(aio, result);
+                    free(result);
                 }
-
-                login_resp.token = token;
-
-                neu_json_encode_by_fn(&login_resp, neu_json_encode_login_resp,
-                                      &result);
-                neu_http_ok(aio, result);
                 jwt_free_str(token);
-                free(result);
             } else {
                 nlog_error("user `%s` password check fail", req->name);
                 NEU_JSON_RESPONSE_ERROR(NEU_ERR_INVALID_USER_OR_PASSWORD, {

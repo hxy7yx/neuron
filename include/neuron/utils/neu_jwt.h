@@ -28,6 +28,8 @@ extern "C" {
 int  neu_jwt_init(const char *dir_path);
 int  neu_jwt_new(char **token, const char *user);
 int  neu_jwt_validate(char *b_token);
+// Verify an explicit administrator role from the local issuer only.
+bool neu_jwt_is_local_admin(const char *bearer);
 void neu_jwt_destroy();
 void neu_jwt_decode_user_after_valid(char *bearer, char *user);
 

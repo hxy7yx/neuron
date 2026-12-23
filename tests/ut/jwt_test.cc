@@ -34,6 +34,24 @@ TEST(JwtTest, JwtValidate)
 
     jwt_free_str(token);
 }
+
+TEST(JwtTest, ExplicitLocalAdmin)
+{
+    ASSERT_EQ(0, neu_jwt_init("./config"));
+    EXPECT_FALSE(neu_jwt_is_local_admin(nullptr));
+    EXPECT_FALSE(neu_jwt_is_local_admin("Bearer invalid"));
+    for (const char *name : { "admin", "observer" }) {
+        char *token = NULL;
+        ASSERT_EQ(0, neu_jwt_new(&token, name));
+        ASSERT_NE(nullptr, token);
+        const std::string bearer = std::string("Bearer ") + token;
+        EXPECT_FALSE(neu_jwt_is_local_admin(token));
+        EXPECT_EQ(strcmp(name, "admin") == 0,
+                  neu_jwt_is_local_admin(bearer.c_str()));
+        jwt_free_str(token);
+    }
+}
+
 int main(int argc, char **argv)
 {
     zlog_init("./config/dev.conf");
